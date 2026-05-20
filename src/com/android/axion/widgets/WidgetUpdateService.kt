@@ -80,8 +80,6 @@ class WidgetUpdateService : Hilt_WidgetUpdateService() {
         super.onCreate()
 
         Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND)
-        Process.setThreadGroupAndCpuset(Process.myPid(), 9)
-        Process.setProcessGroup(Process.myPid(), 9)
 
         if (isRunning) {
             logger("WidgetUpdateService already running, skipping onCreate")
@@ -113,7 +111,6 @@ class WidgetUpdateService : Hilt_WidgetUpdateService() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         scope.launch(Dispatchers.Default + CoroutineName("WidgetUpdateBackground")) {
             Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND)
-            Process.setThreadGroupAndCpuset(Process.myPid(), 9)
         }
 
         when (intent?.action) {
@@ -291,7 +288,6 @@ class WidgetUpdateService : Hilt_WidgetUpdateService() {
     private fun update() {
         scope.launch(Dispatchers.IO + CoroutineName("WidgetUpdateIO")) {
             Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND)
-            Process.setThreadGroupAndCpuset(Process.myPid(), 9)
             refreshAllWidgets()
         }
     }
